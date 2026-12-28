@@ -126,7 +126,7 @@ SKILLS.forEach((s, i) => {
   const d = make("div", `bar reveal${i ? "" : " open"}`, `<b>${esc(s.title)}<i>+</i></b><p>${esc(s.items)}</p>`);
   d.style.setProperty("--g", s.grad); d.onclick = () => d.classList.toggle("open"); $("#bars").append(d);
 });
-const words = ["React", "✳", "TypeScript", "✳", "JavaScript", "✳", "Tailwind", "✳", "AI tools", "✳"];
+const words = ["AI tools", "✳", "JavaScript", "✳", "HTML & CSS", "✳", "Shopify", "✳", "Figma", "✳"];
 $("#marquee").innerHTML = [...words, ...words].map((w) => `<span>${w}</span>`).join("");
 JOURNEY.forEach((j) => $("#timeline").append(make("li", "reveal", `<time>${esc(j.when)}</time><div><b>${esc(j.what)}</b><br><span class="muted">${esc(j.note)}</span></div>`)));
 const links = [["GitHub", `https://github.com/${PROFILE.github}`], ["LinkedIn", PROFILE.linkedin]];
