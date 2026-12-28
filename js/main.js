@@ -166,7 +166,7 @@ function stickers(word) {
   const step = Math.min(64, (board.clientWidth - 70) / Math.max(word.length, 1));
   [...word.replace(/\s/g, "")].forEach((ch, i) => {
     const s = make("div", "sticker"); s.textContent = ch.toUpperCase();
-    Object.assign(s.style, { left: `${12 + i * step}px`, top: `${90 + (i % 2 ? 22 : -12)}px`, background: colors[i % 6], borderRadius: radii[i % 4], rotate: `${(i % 3 - 1) * 9}deg`, animationDelay: `${i * 50}ms` });
+    Object.assign(s.style, { left: `${Math.max(12, (board.clientWidth - (word.replace(/\s/g, "").length - 1) * step - 58) / 2) + i * step}px`, top: `${90 + (i % 2 ? 22 : -12)}px`, background: colors[i % 6], borderRadius: radii[i % 4], rotate: `${(i % 3 - 1) * 9}deg`, animationDelay: `${i * 50}ms` });
     s.onpointerdown = (e) => {
       s.setPointerCapture(e.pointerId);
       const dx = e.clientX - s.offsetLeft, dy = e.clientY - s.offsetTop;
@@ -180,5 +180,17 @@ function stickers(word) {
     board.append(s);
   });
 }
-$("#tagname").oninput = (e) => stickers(e.target.value || PROFILE.first);
-stickers(PROFILE.first);
+const tag = $("#tagname");
+const drawTag = () => { stickers(tag.value.trim() || PROFILE.first); $("#count").textContent = `${tag.value.length}/12`; };
+tag.oninput = drawTag;
+$("#shuffle").onclick = () => {
+  const board = $("#board");
+  $$(".sticker", board).forEach((s) => {
+    s.style.transition = "left .5s, top .5s, rotate .5s";
+    s.style.left = `${Math.random() * (board.clientWidth - 58)}px`;
+    s.style.top = `${Math.random() * (board.clientHeight - 58)}px`;
+    s.style.rotate = `${Math.random() * 50 - 25}deg`;
+    setTimeout(() => (s.style.transition = ""), 550);
+  });
+};
+drawTag();

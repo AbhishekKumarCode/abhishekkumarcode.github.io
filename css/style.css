@@ -75,8 +75,15 @@ section{padding-bottom:100px;scroll-margin-top:80px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 .card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 12px 40px #15131f14}
-#tagname{max-width:280px}
-.board{position:relative;height:260px;margin-top:16px;border-radius:20px;background:#efecf6 radial-gradient(#c9c4d8 1px,transparent 1px) 0 0/18px 18px;overflow:hidden}
+.tagcard{margin-top:18px;padding:14px;background:#fff;border:1px solid #e4e1ea;border-radius:26px;box-shadow:0 18px 50px #15131f14}
+.tagbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.namefield{flex:1;min-width:220px;display:flex;align-items:baseline;gap:12px;padding:8px 18px;border-bottom:2px dashed #cfc9df;cursor:text;transition:border-color .25s}
+.namefield:focus-within{border-color:var(--accent);border-bottom-style:solid}
+.namefield span,.namefield small{color:var(--muted);font-size:13px;white-space:nowrap}
+#tagname{flex:1;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:italic 600 1.7rem Fraunces,Georgia,serif;caret-color:var(--accent)}
+#tagname::placeholder{color:var(--muted);opacity:.55;font-weight:400}
+.dark .tagcard{background:#1e1b31;border-color:#332f4d}.dark .namefield{border-color:#453f66}.dark #tagname{background:transparent}
+.board{position:relative;height:260px;margin-top:14px;border-radius:20px;background:#efecf6 radial-gradient(#c9c4d8 1px,transparent 1px) 0 0/18px 18px;overflow:hidden}
 .sticker{position:absolute;width:58px;height:58px;display:grid;place-items:center;font:600 28px Fraunces,serif;border:4px solid #fff;box-shadow:0 8px 16px #0003;cursor:grab;touch-action:none;user-select:none;animation:pop .4s cubic-bezier(.2,1.8,.4,1) backwards}
 .sticker:active{cursor:grabbing;scale:1.15}
 @keyframes pop{from{scale:0}}

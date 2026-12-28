@@ -7,7 +7,7 @@
 <meta name="description" content="BCA student in New Delhi building web apps and AI tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
 </head>
 <body>
@@ -52,9 +52,14 @@
 
       <section id="play">
         <h2 class="reveal">Play: <em>make a sticker tag</em></h2>
-        <p class="muted reveal">Type your name, then drag the stickers around.</p>
-        <input id="tagname" maxlength="12" placeholder="Your name" aria-label="Your name">
-        <div class="board reveal" id="board"></div>
+        <p class="muted reveal">Spell your name in stickers, then drag them anywhere.</p>
+        <div class="tagcard reveal">
+          <div class="tagbar">
+            <label class="namefield"><span>Hello, I'm</span><input id="tagname" maxlength="12" autocomplete="off" spellcheck="false" placeholder="your name"><small id="count">0/12</small></label>
+            <button type="button" id="shuffle">Shuffle ✳</button>
+          </div>
+          <div class="board" id="board"></div>
+        </div>
       </section>
 
       <section id="about">
@@ -79,7 +84,7 @@
   <a class="totop" href="#top">Back to top ↑</a>
 </footer>
 
-<script src="js/data.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
