@@ -146,7 +146,7 @@ window.PROJECTS = [
 
 window.SKILLS = [
   { title: "AI-assisted development", items: "Outcome-driven prompting, task planning, testing and iterating on AI output, deployment", grad: "linear-gradient(90deg,#2b1055,#7597de)" },
-  { title: "Programming basics", items: "HTML, CSS, JavaScript, C++. Currently learning React", grad: "linear-gradient(90deg,#3a0d2e,#d76d77)" },
+  { title: "Programming basics", items: "HTML, CSS, JavaScript, C++. Studying Data Structures and Algorithms in college", grad: "linear-gradient(90deg,#3a0d2e,#d76d77)" },
   { title: "Web and store tools", items: "Shopify, Figma, Vercel, Supabase, Git, GitHub", grad: "linear-gradient(90deg,#0b3d3a,#8fc9a3)" },
 ];
 
