@@ -4,7 +4,7 @@ window.PROFILE = {
   first: "Abhishek",
   github: "AbhishekKumarCode",
   linkedin: "https://www.linkedin.com/in/abhishek8668/",
-  email: "", // add a public email here to show an email button
+  email: "abhishek.kumar48668@gmail.com",
   roles: ["web apps", "AI tools", "hackathon projects", "things that help people"],
 };
 
