@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Kumar · Developer</title>
+<meta name="description" content="BCA student in New Delhi building web apps and AI tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor">View ↗</div>
+
+<nav class="pill">
+  <a href="#work">Work</a><a href="#play">Play</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="hero-text">
+    <p class="kicker">BCA student · New Delhi</p>
+    <h1 id="name" aria-label="Abhishek Kumar"></h1>
+    <p class="typed">I build <span id="typed"></span><i class="caret"></i></p>
+    <a class="btn" href="#work">See my work ↓</a>
+  </div>
+  <div class="fan" id="fan"></div>
+</header>
+
+<main class="sheet">
+  <div class="layout">
+    <aside class="side">
+      <a href="#work">Work</a><a href="#skills">Skills</a><a href="#play">Play</a><a href="#about">About</a><a href="#github">GitHub</a>
+    </aside>
+    <div class="content">
+      <section id="work">
+        <h2 class="reveal">Selected <em>work</em></h2>
+        <div class="filters reveal" id="filters"></div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section id="skills">
+        <h2 class="reveal">What I <em>bring</em></h2>
+        <div id="bars"></div>
+      </section>
+
+      <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+      <section id="play">
+        <h2 class="reveal">Play: <em>race my typing</em></h2>
+        <div class="card game reveal">
+          <p id="sample" class="sample"></p>
+          <textarea id="typing" rows="3" placeholder="Start typing the line above…" spellcheck="false" aria-label="Typing test"></textarea>
+          <div class="score"><span><b id="wpm">0</b> your WPM</span><span><b id="acc">100</b>% accuracy</span><span><b>90</b> my WPM</span><button id="again">New line</button></div>
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+
+        <h3 class="reveal">Make a sticker tag</h3>
+        <p class="muted reveal">Type your name, then drag the stickers around.</p>
+        <input id="tagname" maxlength="12" placeholder="Your name" aria-label="Your name">
+        <div class="board reveal" id="board"></div>
+      </section>
+
+      <section id="about">
+        <h2 class="reveal">Hi, <em>Abhishek</em> here</h2>
+        <p class="lead reveal">I'm a second year BCA student who learns by shipping. I like picking a real problem, such as finding scholarships or reading a medicine label, and building something you can open and try.</p>
+        <h3 class="reveal">Journey so far</h3>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <section id="github">
+        <h2 class="reveal">Live from <em>GitHub</em></h2>
+        <div class="repos" id="repos"><p class="muted">Loading repositories…</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <h2 class="reveal">Let's build <em>something</em>.</h2>
+  <p class="reveal">Open to paid internships and part-time work.</p>
+  <div class="links reveal" id="links"></div>
+  <a class="totop" href="#top">Back to top ↑</a>
+</footer>
+
+<dialog id="modal">
+  <button class="close" aria-label="Close">✕</button>
+  <img alt="">
+  <div><h3></h3><p class="tags"></p><p class="desc"></p><p class="actions"></p></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
