@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 .cursor{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;opacity:0;scale:.5;transition:opacity .2s,scale .2s;z-index:40}
 .cursor.on{opacity:1;scale:1}
 
-.hero{position:sticky;top:0;height:100svh;min-height:640px;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3b2a7a,var(--night) 65%)}
+.hero{position:sticky;top:0;height:100svh;min-height:760px;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3b2a7a,var(--night) 65%)}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 .hero-text{position:relative;padding-top:14svh;z-index:2}
 .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;opacity:.7}
@@ -118,4 +118,44 @@ dialog>div{padding:24px}dialog h3{margin:0}
   .layout{grid-template-columns:minmax(0,1fr)}.side{display:none}
   .grid{columns:1}
 }
+
+@view-transition{navigation:auto}
+.pill button{background:transparent;color:inherit;padding:6px 12px}
+.pill{color:var(--ink);white-space:nowrap}
+.fan a{display:block}
+.btn.ghost{background:transparent;border:1px solid #ffffff66}
+.stats{display:flex;gap:36px;justify-content:center;margin-top:28px}
+.stats b{display:block;font:600 1.9rem Fraunces,serif}.stats span{font-size:12px;opacity:.65;text-transform:uppercase;letter-spacing:.1em}
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:28px}
+.tools .filters{margin:0}.tools input{max-width:260px;margin:0;padding:8px 16px;border-radius:30px}
+.project{display:block}
+sup{opacity:.6}
+.dark{--paper:#131120;--ink:#f1eefb;--muted:#a29db6;--night:#07060f}
+.dark .card,.dark .repos a,.dark .filters button,.dark .panel,.dark .pill{background:#1e1b31;border-color:#332f4d}
+.dark .filters button.on{background:var(--ink);color:#131120}
+.dark .board{background-color:#1e1b31}.dark input,.dark textarea{background:#17152a;color:var(--ink);border-color:#332f4d}
+.dark .marquee{border-color:#332f4d}.dark .sample .ok{color:#f1eefb}
+.dark .pill a:hover{background:var(--accent)}
+
+/* project pages */
+.phero{color:#fff;padding:100px 24px 150px;text-align:center;background:radial-gradient(ellipse at 50% 130%,var(--c),var(--night) 70%)}
+.phero h1{font-size:clamp(2.6rem,8vw,5.5rem);animation:rise .8s both}
+.phero p{max-width:620px;margin:0 auto 20px;opacity:.85;animation:rise .8s .1s both}
+.phero .btn{margin:4px;background:#fff;color:#15131f}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.page{background:var(--paper);color:var(--ink);border-radius:48px 48px 0 0;margin-top:-60px;padding:0 20px 80px;position:relative}
+.wrap{max-width:860px;margin:0 auto}
+.screen{transform:translateY(-70px);margin-bottom:-20px;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px #0005;border:8px solid #fff;background:#fff}
+.screen img{display:block;width:100%}
+.page section{padding:36px 0 0}.page h2{font-size:1.9rem;margin-bottom:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none}
+.panel{background:#fff;border:1px solid #e4e1ea;border-radius:14px;padding:16px;border-top:3px solid var(--c)}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;margin-bottom:14px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}.chips li{border:1px solid var(--c);border-radius:30px;padding:4px 16px}
+.plain{padding-left:20px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:60px;flex-wrap:wrap}
+.pager a{flex:1;min-width:220px}.pager a:last-child{text-align:right}
+@media(max-width:600px){.pill a{padding:6px 9px;font-size:13px}.stats{gap:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.timeline::before{transform:none}}

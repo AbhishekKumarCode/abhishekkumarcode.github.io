@@ -8,13 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor">View ↗</div>
 
 <nav class="pill">
-  <a href="#work">Work</a><a href="#play">Play</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#play">Play</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch light or dark">◐</button>
 </nav>
 
 <header class="hero" id="top">
@@ -23,7 +24,8 @@
     <p class="kicker">BCA student · New Delhi</p>
     <h1 id="name" aria-label="Abhishek Kumar"></h1>
     <p class="typed">I build <span id="typed"></span><i class="caret"></i></p>
-    <a class="btn" href="#work">See my work ↓</a>
+    <a class="btn" href="#work">See my work ↓</a> <button class="btn ghost" id="surprise">Surprise me ✳</button>
+    <div class="stats" id="stats"></div>
   </div>
   <div class="fan" id="fan"></div>
 </header>
@@ -36,8 +38,9 @@
     <div class="content">
       <section id="work">
         <h2 class="reveal">Selected <em>work</em></h2>
-        <div class="filters reveal" id="filters"></div>
+        <div class="tools reveal"><div class="filters" id="filters"></div><input id="search" type="search" placeholder="Search projects (press /)" aria-label="Search projects"></div>
         <div class="grid" id="grid"></div>
+        <p class="muted" id="none" hidden>No project matches that search.</p>
       </section>
 
       <section id="skills">
@@ -83,12 +86,6 @@
   <div class="links reveal" id="links"></div>
   <a class="totop" href="#top">Back to top ↑</a>
 </footer>
-
-<dialog id="modal">
-  <button class="close" aria-label="Close">✕</button>
-  <img alt="">
-  <div><h3></h3><p class="tags"></p><p class="desc"></p><p class="actions"></p></div>
-</dialog>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>

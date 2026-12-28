@@ -40,9 +40,10 @@ let running = true;
 sizeSky(); requestAnimationFrame(drawSky); addEventListener("resize", () => { sizeSky(); layoutFan(); });
 
 /* fanned cards that scatter on scroll */
+const pageUrl = (p) => `projects/${p.id}.html`;
 const fan = $("#fan"), cards = PROJECTS.slice(0, 5).map((p) => {
-  const f = make("figure", "", `<img src="assets/shots/${p.id}.jpg" alt="${esc(p.title)} screenshot">`);
-  f.onclick = () => openProject(p); fan.append(f); return f;
+  const f = make("figure", "", `<a href="${pageUrl(p)}"><img src="${cover(p)}" alt="${esc(p.title)}"></a>`);
+  fan.append(f); return f;
 });
 const shapes = ["#ff5fa2", "#ffc54d", "#35d0a5", "#6c5cff"].map((c, i) => {
   const s = make("div", "shape", `<svg viewBox="0 0 40 40" fill="${c}">${[0, 45, 90, 135].map((a) => `<rect x="16" y="1" width="8" height="38" rx="4" transform="rotate(${a} 20 20)"/>`).join("")}</svg>`);
@@ -66,14 +67,14 @@ addEventListener("pointermove", (e) => {
   layoutFan();
 });
 
-/* project grid */
+/* project grid with filter and search */
 const grid = $("#grid");
 PROJECTS.forEach((p) => {
-  const el = make("article", "project reveal", `<div class="shot" style="--c:${p.color}"><img src="assets/shots/${p.id}.jpg" alt="${esc(p.title)} screenshot" loading="lazy"></div>
-    <p class="tags">${p.tags.map(esc).join(" • ")}</p><h3>${esc(p.title)}</h3>`);
-  el.dataset.type = p.type; el.tabIndex = 0;
-  el.onclick = () => openProject(p);
-  el.onkeydown = (e) => e.key === "Enter" && openProject(p);
+  const el = make("a", "project reveal", `<div class="shot" style="--c:${p.color}"><img src="${cover(p)}" alt="${esc(p.title)}" loading="lazy"></div>
+    <p class="tags">${p.tags.map(esc).join(" • ")}</p><h3>${esc(p.title)}</h3><p class="muted">${esc(p.text)}</p>`);
+  el.href = pageUrl(p);
+  el.dataset.type = p.type;
+  el.dataset.find = [p.title, p.text, p.context, ...p.tags, ...p.stack].join(" ").toLowerCase();
   const shot = $(".shot", el);
   el.onpointermove = (e) => {
     const r = shot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -84,27 +85,41 @@ PROJECTS.forEach((p) => {
   el.onpointerleave = () => { shot.style.transform = ""; $("#cursor").classList.remove("on"); };
   grid.append(el);
 });
-["All", ...new Set(PROJECTS.map((p) => p.type))].forEach((type, i) => {
-  const b = make("button", i ? "" : "on", type);
-  b.onclick = () => {
-    $$("#filters button").forEach((x) => x.classList.toggle("on", x === b));
-    $$(".project").forEach((el) => el.classList.toggle("hide", type !== "All" && el.dataset.type !== type));
-  };
+let type = "All";
+const search = $("#search");
+function applyFilter() {
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  $$(".project").forEach((el) => {
+    const ok = (type === "All" || el.dataset.type === type) && el.dataset.find.includes(q);
+    el.classList.toggle("hide", !ok); if (ok) { shown++; el.classList.add("in"); }
+  });
+  $("#none").hidden = shown > 0;
+}
+["All", ...new Set(PROJECTS.map((p) => p.type))].forEach((name, i) => {
+  const count = name === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.type === name).length;
+  const b = make("button", i ? "" : "on", `${name} <sup>${count}</sup>`);
+  b.onclick = () => { type = name; $$("#filters button").forEach((x) => x.classList.toggle("on", x === b)); applyFilter(); };
   $("#filters").append(b);
 });
+search.oninput = applyFilter;
+addEventListener("keydown", (e) => {
+  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    e.preventDefault(); $("#work").scrollIntoView(); search.focus({ preventScroll: true });
+  }
+});
+$("#surprise").onclick = () => (location.href = pageUrl(PROJECTS[Math.floor(Math.random() * PROJECTS.length)]));
 
-const modal = $("#modal");
-function openProject(p) {
-  $("img", modal).src = `assets/shots/${p.id}.jpg`;
-  $("h3", modal).textContent = p.title;
-  $(".tags", modal).textContent = p.tags.join(" • ");
-  $(".desc", modal).textContent = p.text;
-  $(".actions", modal).innerHTML = `<a class="btn" href="${p.live}" target="_blank" rel="noopener">Live demo</a><a class="btn" href="${repoUrl(p.repo)}" target="_blank" rel="noopener">Code</a>`;
-  $("#cursor").classList.remove("on");
-  modal.showModal();
-}
-$(".close", modal).onclick = () => modal.close();
-modal.onclick = (e) => e.target === modal && modal.close();
+/* hero numbers count up */
+[[PROJECTS.length, "projects"], [PROJECTS.filter((p) => p.live).length, "live demos"], [90, "WPM typing"]].forEach(([n, label]) => {
+  const d = make("div", "", `<b>0</b><span>${label}</span>`); $("#stats").append(d);
+  const t0 = performance.now();
+  (function step(t) { const k = Math.min(Math.max((t - t0) / 1400, 0), 1); $("b", d).textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(step); })(t0);
+});
+$("#theme").onclick = () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+};
 
 /* skills, marquee, journey, links */
 SKILLS.forEach((s, i) => {
