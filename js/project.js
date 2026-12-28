@@ -24,6 +24,7 @@ document.getElementById("app").innerHTML = `
 </div></main>`;
 const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: .08 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+document.documentElement.classList.add("js");
 addEventListener("scroll", () => (document.getElementById("progress").style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`), { passive: true });
 addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") location.href = `${next.id}.html`;

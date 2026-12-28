@@ -145,6 +145,7 @@ fetch(`https://api.github.com/users/${PROFILE.github}/repos?sort=pushed&per_page
 /* scroll effects */
 const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: .12 });
 $$(".reveal").forEach((el) => io.observe(el));
+document.documentElement.classList.add("js");
 function onScroll() {
   $("#progress").style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
   layoutFan();

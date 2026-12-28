@@ -44,8 +44,8 @@ h1 span:hover{translate:0 -10px;color:var(--sun)}
 .side a{transition:.25s}
 .side a.active,.side a:hover{color:var(--ink);translate:8px 0;font-weight:600}
 section{padding-bottom:100px;scroll-margin-top:80px}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
 
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .filters button{background:#fff;color:var(--ink);border:1px solid #e4e1ea;padding:6px 18px}
@@ -158,4 +158,4 @@ sup{opacity:.6}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:60px;flex-wrap:wrap}
 .pager a{flex:1;min-width:220px}.pager a:last-child{text-align:right}
 @media(max-width:600px){.pill a{padding:6px 9px;font-size:13px}.stats{gap:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.timeline::before{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}.timeline::before{transform:none}}
