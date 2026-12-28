@@ -111,7 +111,7 @@ addEventListener("keydown", (e) => {
 $("#surprise").onclick = () => (location.href = pageUrl(PROJECTS[Math.floor(Math.random() * PROJECTS.length)]));
 
 /* hero numbers count up */
-[[PROJECTS.length, "projects"], [PROJECTS.filter((p) => p.live).length, "live demos"], [90, "WPM typing"]].forEach(([n, label]) => {
+[[PROJECTS.length, "projects"], [PROJECTS.filter((p) => p.live).length, "live demos"]].forEach(([n, label]) => {
   const d = make("div", "", `<b>0</b><span>${label}</span>`); $("#stats").append(d);
   const t0 = performance.now();
   (function step(t) { const k = Math.min(Math.max((t - t0) / 1400, 0), 1); $("b", d).textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(step); })(t0);
@@ -126,7 +126,7 @@ SKILLS.forEach((s, i) => {
   const d = make("div", `bar reveal${i ? "" : " open"}`, `<b>${esc(s.title)}<i>+</i></b><p>${esc(s.items)}</p>`);
   d.style.setProperty("--g", s.grad); d.onclick = () => d.classList.toggle("open"); $("#bars").append(d);
 });
-const words = ["React", "✳", "TypeScript", "✳", "JavaScript", "✳", "Tailwind", "✳", "AI tools", "✳", "90 WPM", "✳"];
+const words = ["React", "✳", "TypeScript", "✳", "JavaScript", "✳", "Tailwind", "✳", "AI tools", "✳"];
 $("#marquee").innerHTML = [...words, ...words].map((w) => `<span>${w}</span>`).join("");
 JOURNEY.forEach((j) => $("#timeline").append(make("li", "reveal", `<time>${esc(j.when)}</time><div><b>${esc(j.what)}</b><br><span class="muted">${esc(j.note)}</span></div>`)));
 const links = [["GitHub", `https://github.com/${PROFILE.github}`], ["LinkedIn", PROFILE.linkedin]];
@@ -157,41 +157,6 @@ function onScroll() {
   $("#timeline").style.setProperty("--line", Math.max(0, Math.min(1, (innerHeight * .75 - t.top) / t.height)));
 }
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-/* typing race */
-const lines = [
-  "Small projects teach big lessons when you finish them and let real people try them.",
-  "A good website loads quickly, reads clearly and never makes the visitor guess.",
-  "Every bug is a clue, so slow down, read the error and follow the trail.",
-  "Delhi mornings are busy, but a quiet hour of code can still change your week.",
-];
-let line = -1, start = 0;
-const box = $("#typing");
-function newLine() {
-  line = (line + 1) % lines.length; start = 0; box.value = ""; box.disabled = false;
-  $("#sample").innerHTML = [...lines[line]].map((c) => `<span>${c}</span>`).join("");
-  $("#wpm").textContent = 0; $("#acc").textContent = 100; $("#verdict").textContent = "";
-}
-box.onpaste = (e) => e.preventDefault();
-box.oninput = () => {
-  const target = lines[line], v = box.value;
-  if (!start) start = performance.now();
-  let good = 0;
-  $$("#sample span").forEach((s, i) => {
-    const ok = v[i] === target[i]; if (i < v.length && ok) good++;
-    s.className = i >= v.length ? "" : ok ? "ok" : "bad";
-  });
-  const mins = Math.max(performance.now() - start, 1000) / 60000;
-  const wpm = Math.round(good / 5 / mins);
-  $("#wpm").textContent = wpm;
-  $("#acc").textContent = v.length ? Math.round((good / v.length) * 100) : 100;
-  if (v.length >= target.length) {
-    box.disabled = true;
-    $("#verdict").textContent = wpm > 90 ? "You beat me! 🏆" : `${90 - wpm} WPM to go. Try another line.`;
-  }
-};
-$("#again").onclick = () => { newLine(); box.focus(); };
-newLine();
 
 /* draggable sticker tag */
 const colors = ["#ff5fa2", "#ffc54d", "#35d0a5", "#6c5cff", "#ff7a45", "#3aa0ff"];

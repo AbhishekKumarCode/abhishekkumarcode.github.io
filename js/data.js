@@ -148,7 +148,6 @@ window.SKILLS = [
   { title: "Front-end", items: "HTML, CSS, JavaScript, TypeScript, React, Tailwind, Vite", grad: "linear-gradient(90deg,#2b1055,#7597de)" },
   { title: "AI products", items: "OCR, voice features, AI-assisted decisions with a human in charge", grad: "linear-gradient(90deg,#3a0d2e,#d76d77)" },
   { title: "Tools & more", items: "Git, GitHub, Vercel, C++", grad: "linear-gradient(90deg,#0b3d3a,#8fc9a3)" },
-  { title: "Speed", items: "90 WPM typing. Try to beat me in the Play section.", grad: "linear-gradient(90deg,#5a2a0c,#f2b56b)" },
 ];
 
 window.JOURNEY = [
